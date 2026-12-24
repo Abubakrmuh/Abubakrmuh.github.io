@@ -1,7 +1,8 @@
 (function(){
-var $=function(i){return document.getElementById(i)},zm=$('zm'),open=document.querySelector('.pjd');
-if(!zm||!open)return;
-open.addEventListener('click',function(){$('zi').src=this.dataset.zoom;zm.showModal()});
+var $=function(i){return document.getElementById(i)},zm=$('zm'),zi=$('zi');
+if(!zm)return;
+document.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){
+var m=b.querySelector('img');zi.src=b.dataset.zoom;zi.alt=m.alt;zi.className=+m.getAttribute('height')>+m.getAttribute('width')?'tall':'';zm.showModal()})});
 $('zx').addEventListener('click',function(){zm.close()});
 zm.addEventListener('click',function(e){if(e.target===zm)zm.close()});
 })();
