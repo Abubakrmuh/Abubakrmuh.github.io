@@ -4,9 +4,9 @@
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#060b1a">
 <link rel="canonical" href="https://abubakrmuh.github.io/work/">
 <meta property="og:type" content="website"><meta property="og:title" content="Work | Abubakr"><meta property="og:description" content="Projects by Abubakr, a full-stack and AWS cloud developer, with screens and details of how each one works."><meta property="og:url" content="https://abubakrmuh.github.io/work/"><meta property="og:image" content="https://abubakrmuh.github.io/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="project.css?v=3"></head><body>
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="project.css?v=4"></head><body>
 <nav aria-label="Main"><a class="home" href="../"><b>ABUBAKR<span style="color:var(--ac)">.dev</span></b></a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nl">☰</button><div class="nl" id="nl"><a href="../">Home</a><a href="./" aria-current="page">Work</a><a href="../#services">Services</a><a href="../#aws">AWS</a><a href="../#contact">Contact</a></div></nav>
-<main><section class="wk"><h1>Work</h1><p class="sub">Every project in detail. Designed and built by me, from the first screen to the database.</p>
+<main><section class="wk"><h1>Work</h1><p class="sub">Projects and labs in detail, designed and built by me.</p>
 <!-- One <article class="pj" id="..."> per project. The card on the home page links to its id. -->
 <div class="pjs-all">
 <article class="pj" id="st-pauls" aria-labelledby="pjt">
@@ -25,7 +25,20 @@
 <ul class="pjf"><li><b>Secure sign-in</b>Two-step verification, account lockout and separate staff and admin access.</li><li><b>Email updates</b>Employees rate the help they received with one click.</li><li><b>Works on any screen</b>The same system on a phone, tablet or computer.</li></ul>
 <p class="pjn">Screens show sample data, not hospital records.</p>
 </article>
+<article class="pj lab" id="aws-lab" aria-labelledby="labt">
+<div class="lbh"><p class="pjk">AWS lab, built to practise</p><h2 id="labt">A sign-up form that survives a server failure</h2>
+<p class="pjl">Busy sites run on several servers at once. When a visitor moves from one server to another halfway through a form, their answers can disappear. This lab shows the problem and two ways to solve it. Choose one and watch three steps of the form.</p>
+<div class="lbm" role="group" aria-label="Choose a setup"><button type="button" data-mode="plain" aria-pressed="false">No shared memory</button><button type="button" data-mode="sticky" aria-pressed="false">Sticky sessions</button><button type="button" data-mode="dynamo" aria-pressed="true">DynamoDB</button></div></div>
+<div class="lbs" data-mode="dynamo"><svg class="lbl" aria-hidden="true"></svg>
+<div class="nd n-user"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg><b>Visitor</b><span>Fills in 3 steps</span></div>
+<div class="nd n-alb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7 11l10-5M7 13l10 5"/></svg><b>Load Balancer</b><span>Chooses a server</span></div>
+<div class="asg"><p>Auto Scaling group</p><div class="nd n-a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><b>EC2 server A</b><span class="st">Ready</span></div><div class="nd n-b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><b>EC2 server B</b><span class="st">Ready</span></div></div>
+<div class="nd n-db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b>DynamoDB</b><span class="st">Keeps the answers</span></div><i class="dot" aria-hidden="true"></i></div>
+<div class="lbr"><p class="lbo" aria-live="polite">Every server reads the same table, so the form is finished even after server A stops.</p><button type="button" class="btn g lbp">Play again</button></div>
+<ul class="pjf"><li><b>Elastic Load Balancing</b>Shares visitors between servers and skips one that stops answering.</li><li><b>EC2 Auto Scaling</b>Starts a new server when traffic grows or one fails.</li><li><b>DynamoDB</b>Keeps each visitor’s answers safe outside the servers, and removes old ones by itself.</li></ul>
+<p class="pjn">A practice project, not client work. The DynamoDB version is tested on two local servers and has not run on AWS yet.</p>
+</article>
 </div>
 <dialog id="zm" aria-label="Enlarged screenshot"><button type="button" id="zx">Close</button><div><img id="zi" alt=""></div></dialog></section></main>
 <footer>© 2026 Abubakr · Full-Stack &amp; Cloud Developer</footer>
-<script>(function(){var n=document.getElementById('nl'),m=document.getElementById('mb');m.addEventListener('click',function(){m.setAttribute('aria-expanded',n.classList.toggle('o'))})})();</script><script src="project.js?v=3"></script></body></html>
+<script>(function(){var n=document.getElementById('nl'),m=document.getElementById('mb');m.addEventListener('click',function(){m.setAttribute('aria-expanded',n.classList.toggle('o'))})})();</script><script src="project.js?v=3"></script><script src="lab.js?v=1"></script></body></html>
