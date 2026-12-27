@@ -49,7 +49,7 @@ function doGet(e) {
     }) });
   }
   var t = find_(p.id, p.token);
-  return page_(t ? review_(t, p.want) : '<h1>ይህ ሊንክ አይሠራም</h1><p>ከemailህ ላይ እንደገና ክፈተው።</p>');
+  return page_(t ? review_(t, p.want) : '<h1>This link does not work</h1><p>Open it again from the email.</p>');
 }
 
 /** Called by the button on the review page. Works only with the secret token from the email. */
@@ -64,7 +64,7 @@ function decide(id, token, allow) {
 /** Optional: run this once in the editor to receive a test email. */
 function sendTestEmail() {
   if (Session.getActiveUser().getEmail() !== Session.getEffectiveUser().getEmail()) return;
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Testimonial: ሙከራ', 'ይሠራል። አስተያየት ሲገባ እንደዚህ ይደርስሃል።');
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Testimonial test', 'It works. New testimonials will arrive like this.');
 }
 
 function mail_(t) {
@@ -73,27 +73,27 @@ function mail_(t) {
   MailApp.sendEmail({
     to: Session.getEffectiveUser().getEmail(),
     name: 'Portfolio',
-    subject: 'አዲስ testimonial ከ' + t.name,
-    body: t.name + ' (' + t.role + ') ይህን ጽፏል/ጽፋለች፦\n\n' + t.quote + '\n\nፍቀድ፦ ' + link + 'yes\nአትፍቀድ፦ ' + link + 'no',
-    htmlBody: '<div style="font:16px/1.6 sans-serif;color:#14204d;max-width:560px"><p>ፖርትፎሊዮህ ላይ እንዲታይ አዲስ አስተያየት ገብቷል፦</p>' + quote_(t) +
-      '<p><a style="' + btn + 'background:#1a7f4b;color:#fff" href="' + link + 'yes">ፍቀድ</a><a style="' + btn + 'background:#eceff6;color:#14204d" href="' + link + 'no">አትፍቀድ</a></p>' +
-      '<p style="color:#4d5a80;font-size:14px">እስክትፈቅድ ድረስ ገጹ ላይ አይታይም። ሐሳብህን ከቀየርክ በዚሁ email መመለስ ትችላለህ።</p></div>'
+    subject: 'New testimonial from ' + t.name,
+    body: t.name + ' (' + t.role + ') wrote:\n\n' + t.quote + '\n\nAllow: ' + link + 'yes\nDon\'t allow: ' + link + 'no',
+    htmlBody: '<div style="font:16px/1.6 sans-serif;color:#14204d;max-width:560px"><p>Someone wrote a testimonial for your portfolio:</p>' + quote_(t) +
+      '<p><a style="' + btn + 'background:#1a7f4b;color:#fff" href="' + link + 'yes">Allow</a><a style="' + btn + 'background:#eceff6;color:#14204d" href="' + link + 'no">Don&#39;t allow</a></p>' +
+      '<p style="color:#4d5a80;font-size:14px">It stays hidden until you allow it. You can change your decision later from this same email.</p></div>'
   });
 }
 
 function quote_(t) {
   return '<blockquote style="margin:16px 0;padding:16px 20px;border-left:4px solid #25ace3;background:#f3f6fb;white-space:pre-line">' + esc_(t.quote) +
     '</blockquote><p><b>' + esc_(t.name) + '</b><br>' + esc_(t.role) + '<br><small>Project: ' + esc_(t.project) +
-    '<br>የድርጅቱን ስምና ሎጎ ለማሳየት፦ ' + (t.logo ? 'ፈቅዷል/ፈቅዳለች' : 'አልተፈቀደም') + '</small></p>';
+    '<br>Organization name and logo: ' + (t.logo ? 'allowed' : 'not allowed') + '</small></p>';
 }
 
 function review_(t, want) {
-  var yes = want !== 'no', now = { waiting: 'ውሳኔህን እየጠበቀ ነው', allowed: 'ገጹ ላይ እየታየ ነው', refused: 'ገጹ ላይ አይታይም' }[t.status];
-  return '<h1>' + (yes ? 'ይህ ገጹ ላይ ይታይ?' : 'ይህ ገጹ ላይ አይታይ?') + '</h1>' + quote_(t) + '<p id="s" role="status">አሁን፦ ' + now + '</p>' +
-    '<button id="b" class="' + (yes ? 'y' : 'n') + '">' + (yes ? 'አዎ፣ አሳየው' : 'አዎ፣ አታሳየው') + '</button>' +
-    '<script>var b=document.getElementById("b"),s=document.getElementById("s");b.onclick=function(){b.disabled=true;s.textContent="እየተቀመጠ ነው…";' +
-    'google.script.run.withSuccessHandler(function(r){b.hidden=true;s.textContent=r==="allowed"?"ተፈቅዷል። አሁን ፖርትፎሊዮህ ላይ ይታያል።":"አልተፈቀደም። ገጹ ላይ አይታይም።"})' +
-    '.withFailureHandler(function(){b.disabled=false;s.textContent="አልተቀመጠም። እንደገና ሞክር።"}).decide("' + t.id + '","' + t.token + '",' + yes + ')}</script>';
+  var yes = want !== 'no', now = { waiting: 'waiting for your decision', allowed: 'shown on your portfolio', refused: 'hidden' }[t.status];
+  return '<h1>' + (yes ? 'Show this on your portfolio?' : 'Hide this from your portfolio?') + '</h1>' + quote_(t) + '<p id="s" role="status">Now: ' + now + '</p>' +
+    '<button id="b" class="' + (yes ? 'y' : 'n') + '">' + (yes ? 'Yes, show it' : 'Yes, hide it') + '</button>' +
+    '<script>var b=document.getElementById("b"),s=document.getElementById("s");b.onclick=function(){b.disabled=true;s.textContent="Saving…";' +
+    'google.script.run.withSuccessHandler(function(r){b.hidden=true;s.textContent=r==="allowed"?"Allowed. It is now on your portfolio.":"Not allowed. It is hidden from your portfolio."})' +
+    '.withFailureHandler(function(){b.disabled=false;s.textContent="Not saved. Please try again."}).decide("' + t.id + '","' + t.token + '",' + yes + ')}</script>';
 }
 
 function page_(html) {

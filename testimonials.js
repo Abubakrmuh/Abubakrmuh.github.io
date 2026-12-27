@@ -14,6 +14,6 @@ fetch(C.API+'?action=list').then(function(r){return r.json()}).then(function(d){
 var b=boxes.filter(function(x){return x.getAttribute('data-testimonials')===t.project})[0];if(!b)return;
 var f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption'),n=document.createElement('b'),r=document.createElement('span');
 q.textContent=t.quote;n.textContent=t.name;r.textContent=t.role;if(/[\u1200-\u137f]/.test(t.quote))q.lang='am';
-c.appendChild(n);c.appendChild(r);f.appendChild(q);f.appendChild(c);b.appendChild(f);b.hidden=false});
+c.appendChild(n);c.appendChild(r);f.appendChild(q);f.appendChild(c);b.appendChild(f);b.hidden=false;var e=b.parentNode.querySelector('[data-empty]');if(e)e.hidden=true});
 }).catch(function(){/* the page simply stays without testimonials */});
 })();
