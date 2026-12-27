@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonial links</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../site.css">
+<style>
+main{max-width:820px;margin:auto;padding:clamp(28px,6vw,72px) 20px}h1{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 8px}main>p{color:var(--mut);max-width:38em}
+#new{margin:28px 0 36px}label{display:block;font-weight:600;margin-bottom:6px}.row{display:flex;flex-wrap:wrap;gap:10px}
+input{flex:1 1 260px;min-width:0;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;min-height:48px}
+button{font:600 1rem system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}.m{background:#2563eb;border-color:#2563eb;color:#fff}
+#e{color:var(--mut);margin-top:8px;min-height:1.6em}ul{list-style:none;padding:0;margin:0}li{padding:22px 0;border-top:1px solid var(--bd)}li h2{font-size:1.25rem;margin:0 0 4px;overflow-wrap:anywhere}li a{color:var(--mut);overflow-wrap:anywhere;display:block;margin-bottom:12px;font-size:.95rem}
+:focus-visible{outline:3px solid #06b6d4;outline-offset:2px}
+</style></head><body><main>
+<h1>Testimonial links</h1><p>Copy the link for a project and send it to the client. You get an email when they write, and nothing is shown until you allow it.</p>
+<form id="new"><label for="n">New project</label><div class="row"><input id="n" maxlength="60" autocomplete="off" placeholder="City School website"><button class="m">Make link</button></div><p id="e" role="status"></p></form>
+<ul id="l"></ul>
+</main>
+<script src="../../testimonials.js?v=5"></script>
+<script>
+{
+const C=window.TESTIMONIALS,$=i=>document.getElementById(i),K='testimonial-projects',base=new URL('../',location.href).href;
+let mine=[];try{mine=JSON.parse(localStorage.getItem(K))||[]}catch{}
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f'’.]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,'');
+const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+function item(id){const li=el('li'),u=base+'?project='+id,a=el('a',u),r=el('div');a.href=u;r.className='row';li.id='p-'+id;
+[['Copy link',''],['Copy Amharic link','&lang=am']].forEach(([t,q],i)=>{const b=el('button',t);b.type='button';if(!i)b.className='m';b.onclick=async()=>{try{await navigator.clipboard.writeText(u+q);b.textContent='Copied'}catch{prompt('Copy this link',u+q)}setTimeout(()=>b.textContent=t,1800)};r.append(b)});
+li.append(el('h2',C.title(id)),a,r);return li}
+function draw(){$('l').replaceChildren(...[...new Set([...mine,...Object.keys(C.PROJECTS),'general'])].map(item))}
+$('new').addEventListener('submit',e=>{e.preventDefault();const s=$('n').value.trim(),id=slug(s);
+if(!id){$('e').textContent=s?'Write the name in English letters.':'Write the project name first.';$('n').focus();return}
+mine=[id,...mine.filter(x=>x!==id)];try{localStorage.setItem(K,JSON.stringify(mine))}catch{}
+$('n').value='';$('e').textContent='The link for '+C.title(id)+' is ready below.';draw()});
+draw();
+}
+</script></body></html>
