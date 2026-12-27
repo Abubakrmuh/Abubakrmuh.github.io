@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonial for Abubakr</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Share your experience with Abubakr"><meta property="og:description" content="A short form. Two or three sentences are enough."><meta property="og:image" content="https://abubakrmuh.github.io/og-image.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1433);--ink:light-dark(#14204d,#eef3ff);--mut:light-dark(#4d5a80,#b4c2e4);--line:light-dark(#aab4d0,#46558c);--field:light-dark(#fff,#141f4a);--btn:light-dark(#22316a,#7fd6f7);--btnt:light-dark(#fff,#0c1433);--err:light-dark(#b3261e,#ffb4ab);--good:light-dark(#1a7f4b,#6fdca2)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans Ethiopic",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:100vh}
+aside{background:linear-gradient(150deg,#14204d,#22316a 55%,#1b6d92);color:#fff;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;gap:32px;justify-content:space-between}
+aside h1{font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.25;margin:0 0 14px;text-wrap:balance}aside p{margin:0;color:#d6e2f5;max-width:34em}
+figure{margin:0;background:#fff;color:#14204d;border-radius:20px;padding:clamp(22px,2.6vw,36px);box-shadow:0 30px 60px -20px #060c26b3}
+figure svg{display:block;width:44px;fill:#25ace3;margin-bottom:12px}blockquote{margin:0;font:500 clamp(1.15rem,1.7vw,1.45rem)/1.6 "Noto Serif Ethiopic",Georgia,serif;overflow-wrap:anywhere;white-space:pre-line}
+blockquote.e{color:#66728f}figcaption{margin-top:18px;font-weight:700;overflow-wrap:anywhere}figcaption span{display:block;font-weight:400;color:#4d5a80}
+aside small{font-size:.85rem;color:#d6e2f5}
+form,#done{padding:clamp(24px,5vw,72px);max-width:760px;width:100%}
+#done{align-self:center;outline:0}#done svg{width:72px;fill:none;stroke:var(--good);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#done h2{font-size:1.8rem;line-height:1.3;margin:12px 0 8px;overflow-wrap:anywhere}#done p{color:var(--mut);margin:0}
+.lang{display:block;margin:0 0 20px auto;background:none;color:var(--ink);border:1px solid var(--line)}
+button,.send{font:600 1rem/1.3 "Noto Sans Ethiopic",system-ui,sans-serif;min-height:48px;padding:12px 22px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+label.f{display:block;font-weight:700;margin:22px 0 6px}label.f:first-of-type{margin-top:0}.h{margin:0 0 8px;color:var(--mut);font-size:.95rem}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}textarea{min-height:170px;resize:vertical}
+.c{display:flex;gap:12px;align-items:flex-start;margin-top:18px;cursor:pointer}.c input{width:24px;height:24px;flex:none;margin:3px 0 0;accent-color:#25ace3}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.send{background:var(--btn);color:var(--btnt);border:0}.send:disabled{opacity:.6;cursor:wait}.hp{position:absolute;left:-9999px}
+#msg{min-height:1.7em;margin:14px 0 0}#msg.bad{color:var(--err);font-weight:600}
+:focus-visible{outline:3px solid #25ace3;outline-offset:2px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{justify-content:start}}
+</style></head><body><main>
+<aside><div><h1 data-t="title"></h1><p id="intro"></p></div>
+<figure><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V18C0 7 6 1 17 0v7c-5 1-8 4-8 9h8v16zM25 32V18C25 7 31 1 42 0v7c-5 1-8 4-8 9h8v16z"/></svg><blockquote id="pq"></blockquote><figcaption><b id="pn"></b><span id="pr"></span></figcaption></figure>
+<small data-t="note"></small></aside>
+<form id="form" novalidate>
+<button class="lang" id="lang" type="button"></button>
+<label class="f" for="quote" data-t="q"></label><p class="h" id="qh" data-t="qh"></p><textarea id="quote" maxlength="700" aria-describedby="qh"></textarea>
+<label class="f" for="fullname" data-t="n"></label><input type="text" id="fullname" maxlength="80" autocomplete="name">
+<label class="f" for="role" data-t="r"></label><input type="text" id="role" maxlength="100" autocomplete="organization-title">
+<div class="hp" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+<label class="c"><input type="checkbox" id="ok"><span data-t="ok"></span></label>
+<label class="c"><input type="checkbox" id="logo"><span data-t="logo"></span></label>
+<div class="go"><button class="send" id="send" type="submit" data-t="send"></button><a class="send" id="wa" target="_blank" rel="noopener" data-t="wa" hidden></a></div>
+<p id="msg" role="status"></p>
+</form>
+<div id="done" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h2 id="dt"></h2><p data-t="after"></p></div>
+</main>
+<script src="../testimonials.js?v=1"></script>
+<script>
+{
+const C=window.TESTIMONIALS,ids=Object.keys(C.PROJECTS),asked=new URLSearchParams(location.search).get('project'),P=ids.includes(asked)?asked:ids[0];
+const T={am:{title:'ስለ አቡበክር ሥራ አስተያየትዎን ይስጡ',intro:'አቡበክር '+C.PROJECTS[P].am+' አጭር አስተያየት ይጻፉ። አስተያየትዎ በፖርትፎሊዮው ላይ ለአዳዲስ ደንበኞች ይታያል።',note:'ይህ የአቡበክር የግል ገጽ ነው እንጂ የድርጅትዎ ገጽ አይደለም።',q:'አስተያየትዎ',qh:'ሁለት ወይም ሦስት ዓረፍተ ነገር ይበቃል። ለምሳሌ ሲስተሙ ምን አቀለለ? ከአቡበክር ጋር መሥራት እንዴት ነበር?',n:'ሙሉ ስም',r:'የሥራ ድርሻና ክፍል',ok:'አስተያየቴ ከስሜና ከሥራ ድርሻዬ ጋር በአቡበክር ፖርትፎሊዮ ላይ እንዲታይ፣ ወደ እንግሊዝኛም እንዲተረጎም እፈቅዳለሁ።',logo:'የድርጅታችን ስምና ሎጎ በፖርትፎሊዮው ላይ እንዲታይ የመፍቀድ ሥልጣን አለኝ፤ እፈቅዳለሁም። (ካልሆነ ባዶ ይተዉት)',send:'ላክ',wa:'በWhatsApp ላክ',lang:'English',pq:'አስተያየትዎ እዚህ ይታያል።',pn:'ስምዎ',pr:'የሥራ ድርሻዎ',e:'እባክዎ አስተያየትዎን፣ ስምዎንና የሥራ ድርሻዎን ይሙሉ፤ የመጀመሪያውን ፈቃድም ምልክት ያድርጉ።',short:'አስተያየትዎ በጣም አጭር ነው። እባክዎ ትንሽ ይጨምሩ።',busy:'እየተላከ ነው…',fail:'መላክ አልተቻለም። እንደገና ይሞክሩ፣ ወይም በWhatsApp ይላኩት። የጻፉት አልጠፋም።',sent:'WhatsApp ሲከፈት «ላክ» የሚለውን ይንኩ፤ ያኔ ለአቡበክር ይደርሳል።',thanks:'እናመሰግናለን፣ ',after:'አስተያየትዎ ለአቡበክር ደርሷል። ካየው በኋላ ፖርትፎሊዮው ላይ ይታያል።'},
+en:{title:'Share your experience with Abubakr',intro:'Write a few words about '+C.PROJECTS[P].en+'. New clients will read them on his portfolio.',note:'This is Abubakr’s own page, not your organization’s page.',q:'Your testimonial',qh:'Two or three sentences are enough. What did the system make easier? How was it to work with Abubakr?',n:'Full name',r:'Job title and department',ok:'I agree that my testimonial, name and job title appear on Abubakr’s portfolio, and that it may be translated.',logo:'I have the authority to allow our organization’s name and logo on the portfolio, and I allow it. (Leave empty if not)',send:'Send',wa:'Send on WhatsApp',lang:'አማርኛ',pq:'Your words will appear here.',pn:'Your name',pr:'Your job title',e:'Please fill in your testimonial, name and job title, and tick the first permission.',short:'Your testimonial is very short. Please add a little more.',busy:'Sending…',fail:'It could not be sent. Try again, or send it on WhatsApp. Your words are still here.',sent:'When WhatsApp opens, tap send to deliver it to Abubakr.',thanks:'Thank you, ',after:'Abubakr has received your testimonial. It appears on his portfolio after he has read it.'}};
+const $=i=>document.getElementById(i),F=['quote','fullname','role'];let L='am';
+const val=i=>$(i).value.trim(),problem=()=>!F.every(val)||!$('ok').checked?'e':val('quote').length<10?'short':'';
+const text=()=>`Testimonial (${P})\n\n"${val('quote')}"\n\n${val('fullname')}\n${val('role')}\n\nShow with name and job title: Yes\nOrganization name and logo allowed: ${$('logo').checked?'Yes':'No'}`;
+const say=(k,bad)=>{$('msg').textContent=k?T[L][k]:'';$('msg').className=bad?'bad':''};
+function paint(){const t=T[L];$('pq').textContent=val('quote')||t.pq;$('pq').className=val('quote')?'':'e';$('pn').textContent=val('fullname')||t.pn;$('pr').textContent=val('role')||t.pr;$('wa').href='https://wa.me/251954601601'+(problem()?'':'?text='+encodeURIComponent(text()))}
+function lang(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);$('intro').textContent=T[l].intro;$('lang').textContent=T[l].lang;say('');paint()}
+function check(){const p=problem();if(!p)return true;say(p,true);$(p==='short'?'quote':F.find(i=>!val(i))||'ok').focus();return false}
+if(!C.API){$('send').hidden=true;$('wa').hidden=false}
+$('form').addEventListener('input',()=>{say('');paint()});
+$('lang').addEventListener('click',()=>lang(L==='am'?'en':'am'));
+$('wa').addEventListener('click',e=>{if(check())say('sent');else e.preventDefault()});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(!check()||$('send').disabled)return;
+if(!C.API){$('wa').click();return}
+$('send').disabled=true;say('busy');
+try{const r=await fetch(C.API,{method:'POST',signal:AbortSignal.timeout(40000),body:JSON.stringify({project:P,quote:val('quote'),name:val('fullname'),role:val('role'),ok:$('ok').checked,logo:$('logo').checked,website:$('website').value})});
+if(!(await r.json()).ok)throw 0;$('dt').textContent=T[L].thanks+val('fullname')+'!';$('form').hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'center'})}
+catch{say('fail',true);$('wa').hidden=false}
+$('send').disabled=false});
+lang('am');
+}
+</script></body></html>
