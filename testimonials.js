@@ -1,7 +1,7 @@
 /* Testimonials. API: the web app address from apps-script/Code.gs (it ends in /exec). Empty = the form sends by WhatsApp.
    PROJECTS: add a line for each project that can receive testimonials. The key is the project's id on the Work page. */
 window.TESTIMONIALS={
-API:'',
+API:'https://script.google.com/macros/s/AKfycbylGLfqpj_wKzzn57mYY4xh073W_Lc2mf4yXTG4P334UbS5hvNKsKH5CnVB4fapsKtb7A/exec',
 PROJECTS:{
 'st-pauls':{am:'ለቅዱስ ጳውሎስ ሆስፒታል ስላዘጋጀው የአይቲ ድጋፍ ሲስተም',en:'the IT help desk system Abubakr made for St. Paul’s Hospital'}
 }};
